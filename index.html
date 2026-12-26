@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGEND QUEST</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+    min-height: 100vh;
+    width: 100%;
+    background-image: url("background.png");
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background-color: black;
+        }
+
+        .login-container {
+            width: 85%;
+            max-width: 360px;
+            margin-top: 180px;
+        }
+
+        .login-input {
+            width: 100%;
+            height: 48px;
+            margin-bottom: 14px;
+            padding: 0 14px;
+            background: #111;
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .forgot {
+            display: block;
+            text-align: left;
+            color: black;
+            font-size: 13px;
+            margin: 4px 0 20px;
+            text-decoration: none;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 46px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .signup {
+            margin-top: 22px;
+            text-align: center;
+            color: white;
+            font-size: 13px;
+        }
+
+        .signup span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <input
+            type="text"
+            class="login-input"
+            placeholder="Username"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            class="login-input"
+            placeholder="Password"
+            autocomplete="current-password"
+        >
+
+        <a href="#" class="forgot">Forget password?</a>
+
+        <button class="login-button" onclick="login()">
+            Log in
+        </button>
+
+        <div class="signup">
+            Don’t have an account? <span>Sign up</span>
+        </div>
+
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        function login() {
+            const username = document.querySelector(
+                'input[type="text"]'
+            ).value;
+
+            const password = document.querySelector(
+                'input[type="password"]'
+            ).value;
+
+            if (!username || !password) {
+                alert("Please enter your username and password.");
+                return;
+            }
+
+            alert("Login page is working!");
+        }
+    </script>
+
+</body>
+</html>
