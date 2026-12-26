@@ -2,140 +2,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEGEND QUEST</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGEND QUEST</title>
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-    min-height: 100vh;
-    width: 100%;
-    background-image: url("background.png");
-    background-size: 100% auto;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-repeat: no-repeat;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    background-color: black;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.72)),
+        url("background.png") center center / cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+    }
 
-        .login-container {
-            width: 85%;
-            max-width: 360px;
-            margin-top: 180px;
-        }
+    .container {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
 
-        .login-input {
-            width: 100%;
-            height: 48px;
-            margin-bottom: 14px;
-            padding: 0 14px;
-            background: #111;
-            border: 1px solid #555;
-            border-radius: 5px;
-            color: white;
-            font-size: 15px;
-        }
+    h1 {
+      font-size: 30px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
 
-        .forgot {
-            display: block;
-            text-align: left;
-            color: black;
-            font-size: 13px;
-            margin: 4px 0 20px;
-            text-decoration: none;
-        }
+    .subtitle {
+      font-size: 14px;
+      color: #dddddd;
+      margin-bottom: 35px;
+    }
 
-        .login-button {
-            width: 100%;
-            height: 46px;
-            background: white;
-            color: black;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    .field {
+      text-align: left;
+      margin-bottom: 22px;
+    }
 
-        .signup {
-            margin-top: 22px;
-            text-align: center;
-            color: white;
-            font-size: 13px;
-        }
+    label {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 9px;
+      font-weight: bold;
+    }
 
-        .signup span {
-            font-weight: bold;
-        }
-    </style>
+    input {
+      width: 100%;
+      height: 48px;
+      border: none;
+      outline: none;
+      border-radius: 7px;
+      padding: 0 14px;
+      background: #eeeeee;
+      color: #111111;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      height: 50px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 7px;
+      background: white;
+      color: black;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .notice {
+      color: #dddddd;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 18px;
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="login-container">
+  <main class="container">
 
-        <input
-            type="text"
-            class="login-input"
-            placeholder="Username"
-            autocomplete="username"
-        >
+    <h1>LEGEND QUEST</h1>
 
-        <input
-            type="password"
-            class="login-input"
-            placeholder="Password"
-            autocomplete="current-password"
-        >
-
-        <a href="#" class="forgot">Forget password?</a>
-
-        <button class="login-button" onclick="login()">
-            Log in
-        </button>
-
-        <div class="signup">
-            Don’t have an account? <span>Sign up</span>
-        </div>
-
+    <div class="subtitle">
+      Enter your player information
     </div>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+    <form id="playerForm">
 
-        function login() {
-            const username = document.querySelector(
-                'input[type="text"]'
-            ).value;
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your name"
+          maxlength="50"
+          autocomplete="name"
+          required
+        >
+      </div>
 
-            const password = document.querySelector(
-                'input[type="password"]'
-            ).value;
+      <div class="field">
+        <label for="age">Age</label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          placeholder="Enter your age"
+          min="1"
+          max="120"
+          required
+        >
+      </div>
 
-            if (!username || !password) {
-                alert("Please enter your username and password.");
-                return;
-            }
+      <button type="submit" id="submitButton">
+        Submit
+      </button>
 
-            alert("Login page is working!");
+    </form>
+
+    <div class="notice">
+      Your name and age will be sent to the game administrator.
+    </div>
+
+    <div id="message"></div>
+
+  </main>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+
+    tg.ready();
+    tg.expand();
+
+    const API_URL =
+      "https://black-snow-2b7alegend-quest-api.babakkhrami0915519.workers.dev";
+
+    const form = document.getElementById("playerForm");
+    const button = document.getElementById("submitButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const age = Number(document.getElementById("age").value);
+
+      if (!name || name.length > 50) {
+        message.textContent = "Please enter a valid name.";
+        return;
+      }
+
+      if (!Number.isInteger(age) || age < 1 || age > 120) {
+        message.textContent = "Please enter a valid age.";
+        return;
+      }
+
+      if (!tg.initData) {
+        message.textContent =
+          "Please open the game through Telegram.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Sending...";
+      message.textContent = "";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: name,
+            age: age,
+            initData: tg.initData
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Something went wrong."
+          );
         }
-    </script>
+
+        message.textContent =
+          "Your information was sent successfully.";
+
+        form.reset();
+
+      } catch (error) {
+        message.textContent =
+          error.message || "Connection error. Please try again.";
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit";
+      }
+    });
+  </script>
 
 </body>
 </html>
